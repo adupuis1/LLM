@@ -1,6 +1,6 @@
 import re
 
-'''note ch02.01'''
+# note ch02.01
 
 class SimpleTokenizerV2:
     def __init__(self, vocab):
