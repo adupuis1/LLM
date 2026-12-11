@@ -1,6 +1,8 @@
 from ..data.downloader import DataHandler
 from ..tokenizers.bpe import BPETokenizer
 from ..data.gpt_dataset import create_datalaoder_v1
+from ..model.embeddings import Embedder
+import torch
 
 def main():
     data_handler = DataHandler()
@@ -47,6 +49,18 @@ def main():
     inputs, targets = next(data_iter)
     print("Inputs:\n", inputs)
     print("\nTargets\n", targets)
+
+
+    max_length = 4
+    embedder = Embedder(vocab_size=50257, output_dim=256, context_length=max_length)
+    dataloader = create_datalaoder_v1(
+            raw_text, batch_size=8, max_length=max_length, stride=max_length, shuffle=False
+        )
+    data_iter = iter(dataloader)
+    inputs, targets = next(data_iter)
+    print("Token IDs:\n", inputs)
+    print("\nInput Shapes:\n", inputs.shape)
+    print(embedder.forward(inputs=inputs).shape)
 
 if __name__ == "__main__":
     main()

@@ -1,9 +1,6 @@
 import re
 
-'''
-    this tokenizer does not mark end of file, 
-    and does not work for words not in vocab
-'''
+'''note ch02.01'''
 
 class SimpleTokenizerV2:
     def __init__(self, vocab):
