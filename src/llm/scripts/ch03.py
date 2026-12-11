@@ -18,7 +18,7 @@ def main():
     attn_scores_2 = torch.empty(inputs.shape[0])
     for i, x_i in enumerate(inputs):
         attn_scores_2[i] = torch.dot(x_i, query)
-    print(attn_scores_2)
+    print("attn_scores_2", attn_scores_2)
 
     '''note ch03.04'''
     attn_weights_2_tmp = attn_scores_2 / attn_scores_2.sum()
@@ -43,14 +43,14 @@ def main():
     context_vector_2 = torch.zeros(query.shape)
     for i,x_i in enumerate(inputs):
         context_vector_2 += attn_weights_2[i]*x_i
-    print(context_vector_2)
+    print("context_vector_2",context_vector_2)
 
     '''note ch03.08'''
     attn_scores = torch.empty(6, 6)
     for i, x_i in enumerate(inputs):
         for j, x_j in enumerate(inputs):
             attn_scores[i, j] = torch.dot(x_i, x_j)
-    print(attn_scores)
+    print("attn_scores:",attn_scores)
 
     '''note ch03.09'''
     attn_scores = inputs @ inputs.T
@@ -95,7 +95,7 @@ def main():
     query_2 = x_2 @ W_query
     key_2 = x_2 @ W_key
     value_2 = x_2 @ W_value
-    print(query_2)
+    print("query_2:",query_2)
 
     '''note ch03.15'''
     keys = inputs @ W_key
@@ -123,6 +123,6 @@ def main():
     '''note ch03.20'''
     context_vec_2 = attn_weights_2 @ values
     print("context_vec_2:",context_vec_2)
-    
+
 if __name__ == "__main__":
     main()  
