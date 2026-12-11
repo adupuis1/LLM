@@ -7,16 +7,6 @@ My implementation of a GPT style large language model in PyTorch, built chapter 
 * Chapter 2: Working with text data (tokenizers, dataloader, embeddings)
 * Chapter 3: Coding attention mechanisms (in progress)
 
-## Layout
-
-```
-src/llm/
-  data/        downloading text, GPT dataset and dataloader
-  tokenizers/  simple tokenizers and the BPE (tiktoken) wrapper
-  model/       embeddings, and later attention and the GPT model
-  scripts/     one runnable script per chapter
-```
-
 ## Running it
 
 Requires [uv](https://docs.astral.sh/uv/).
