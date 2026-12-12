@@ -8,6 +8,7 @@ authors = [
 ]
 requires-python = ">=3.13"
 dependencies = [
+    "matplotlib>=3.11.2",
     "tiktoken>=0.14.0",
     "torch>=2.15.0",
 ]
@@ -16,6 +17,8 @@ dependencies = [
 llm = "llm:main"
 ch02 = "llm.scripts.ch02:main"
 ch03 = "llm.scripts.ch03:main"
+ch04 = "llm.scripts.ch04:main"
+
 [build-system]
 requires = ["uv_build>=0.13.13,<0.14.0"]
 build-backend = "uv_build"
